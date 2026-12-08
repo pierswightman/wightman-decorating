@@ -378,13 +378,10 @@ function renderInvoiceMarkup(d){
 function printInvoicePdf(){
  const source=document.getElementById('invoiceText');
  if(!source||!source.innerHTML.trim()){alert('Please tap Invoice preview first.');return}
- // Open the print document directly from the button tap (important on iPad Safari).
- const w=window.open('','_blank');
- if(!w){alert('Safari blocked the invoice window. Open this app in Safari (not from the Home Screen) and allow pop-ups for this site, then try again.');return}
- const css=document.querySelector('style')?.innerHTML||'';
- w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice</title><style>'+css+'</style><style>body{background:#fff!important;margin:0;padding:16px}.pdf-action{position:sticky;top:0;z-index:999;background:#06383b;color:white;border:0;border-radius:10px;padding:14px 20px;font:600 16px system-ui;margin:0 0 16px;cursor:pointer}.invoice-print-content{max-width:900px;margin:0 auto;background:white}@media print{body{padding:0!important}body *{visibility:visible!important}.pdf-action{display:none!important}.invoice-print-content{position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.doc-head,.doc-table th,.doc-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}}</style></head><body><button class="pdf-action" onclick="window.print()">Print / Save PDF</button><main class="invoice-print-content">'+source.innerHTML+'</main></body></html>');
- w.document.close();
+ // Print the invoice in the current app window. This avoids pop-up windows,
+ // which are unreliable in iPad Home Screen web apps.
+ document.body.dataset.printTarget='invoice';
+ window.print();
 }
 
 function printFlyer(){document.body.dataset.printTarget='flyer';window.print();}
